@@ -25,7 +25,7 @@ const Footer = () => {
       links: [
         { name: 'Consultoria', href: '#services' },
         { name: 'Desenvolvimento', href: '#services' },
-        { name: 'Marketing Digital', href: '#services' },
+        { name: 'Automação e IA', href: '#services' },
         { name: 'Tecnologia', href: '#services' }
       ]
     }

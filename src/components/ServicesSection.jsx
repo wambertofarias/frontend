@@ -1,106 +1,102 @@
 import React from 'react';
-import { services } from '../data/mock';
-import { Card, CardContent } from './ui/card';
-import { Button } from './ui/button';
-import { Lightbulb, Code, TrendingUp, Cpu, ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  Bot,
+  Boxes,
+  Code2,
+  Lightbulb,
+} from 'lucide-react';
 
-const iconMap = {
-  Lightbulb: Lightbulb,
-  Code: Code,
-  TrendingUp: TrendingUp,
-  Cpu: Cpu
-};
+const services = [
+  {
+    title: 'Consultoria',
+    description:
+      'Analisamos os desafios do seu negócio, identificando oportunidades de melhoria e definindo a estratégia tecnológica mais adequada para alcançar resultados.',
+    icon: Lightbulb,
+  },
+  {
+    title: 'Desenvolvimento',
+    description:
+      'Desenvolvemos sistemas web, aplicativos móveis e plataformas corporativas sob medida, utilizando tecnologias modernas e arquitetura preparada para crescer.',
+    icon: Code2,
+  },
+  {
+    title: 'Automação e Inteligência Artificial',
+    description:
+      'Automatizamos processos, integramos sistemas e aplicamos Inteligência Artificial para reduzir tarefas repetitivas, apoiar decisões e criar soluções mais inteligentes para empresas e órgãos públicos.',
+    icon: Bot,
+  },
+  {
+    title: 'Arquitetura de Software',
+    description:
+      'Projetamos soluções corporativas robustas, escaláveis e seguras, preparadas para sustentar operações críticas e acompanhar a evolução do seu negócio.',
+    icon: Boxes,
+  },
+];
 
 const ServicesSection = () => {
   const scrollToContact = () => {
-    const element = document.querySelector('#contact');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    const contactSection = document.getElementById('contact');
+
+    if (contactSection) {
+      contactSection.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+      return;
     }
+
+    window.location.href = '/#contact';
   };
 
   return (
-    <section id="services" className="relative py-24 lg:py-32 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-slate-950">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-teal-950/20 via-slate-950 to-slate-950" />
-        <div 
-          className="absolute inset-0 opacity-[0.02]"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, rgba(6, 182, 212, 0.4) 1px, transparent 0)`,
-            backgroundSize: '40px 40px'
-          }}
-        />
-      </div>
+    <section id="services" className="relative overflow-hidden bg-slate-950 py-24 lg:py-32">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(8,145,178,0.10),_transparent_42%)]" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-400 text-sm font-medium mb-4">
-            O que fazemos
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="mx-auto mb-14 max-w-4xl text-center lg:mb-16">
+          <span className="inline-flex rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-1.5 text-sm font-medium text-cyan-400">
+            Nossos serviços
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
-            Nossos{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-400">
-              Serviços
-            </span>
+
+          <h2 className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Tecnologia aplicada aos desafios do seu negócio.
           </h2>
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
-            Provemos o melhor custo benefício em serviços de desenvolvimento de software,
-            sites, aplicativos e marketing digital.
+
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-400">
+            Projetamos e desenvolvemos soluções corporativas que combinam tecnologia, automação e Inteligência Artificial para acelerar a transformação digital das organizações.
           </p>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid sm:grid-cols-2 gap-6 lg:gap-8 mb-12">
-          {services.map((service, index) => {
-            const Icon = iconMap[service.icon];
-            return (
-              <Card
-                key={service.id}
-                className="group bg-slate-900/50 border-slate-800 hover:border-cyan-500/40 transition-all duration-500 overflow-hidden"
-              >
-                <CardContent className="p-8 relative">
-                  {/* Hover Glow */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-teal-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  
-                  <div className="relative">
-                    <div className="flex items-start gap-6">
-                      <div className="shrink-0">
-                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-teal-500/20 border border-cyan-500/20 flex items-center justify-center group-hover:from-cyan-500/30 group-hover:to-teal-500/30 group-hover:border-cyan-500/40 transition-all duration-300">
-                          {Icon && <Icon className="h-7 w-7 text-cyan-400" />}
-                        </div>
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="text-xl font-semibold text-white mb-3 group-hover:text-cyan-400 transition-colors">
-                          {service.title}
-                        </h3>
-                        <p className="text-slate-400 leading-relaxed">
-                          {service.description}
-                        </p>
-                      </div>
-                    </div>
-                    
-                    {/* Arrow Indicator */}
-                    <div className="absolute top-0 right-0 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-2 group-hover:translate-x-0">
-                      <ArrowRight className="h-5 w-5 text-cyan-400" />
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
+        <div className="grid gap-6 md:grid-cols-2">
+          {services.map(({ title, description, icon: Icon }) => (
+            <article
+              key={title}
+              className="group rounded-2xl border border-slate-700/70 bg-slate-900/45 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/35 hover:bg-slate-900/70 lg:p-8"
+            >
+              <div className="flex items-start gap-5">
+                <div className="grid h-14 w-14 flex-none place-items-center rounded-2xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-400 transition-colors duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-500/15">
+                  <Icon className="h-7 w-7" strokeWidth={1.8} />
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-semibold text-white lg:text-2xl">{title}</h3>
+                  <p className="mt-3 text-base leading-7 text-slate-400">{description}</p>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
 
-        {/* CTA */}
-        <div className="text-center">
-          <Button
+        <div className="mt-12 flex justify-center">
+          <button
+            type="button"
             onClick={scrollToContact}
-            className="bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-slate-900 font-semibold px-8 py-6 text-base shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all duration-300 group"
+            className="inline-flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 px-7 py-3.5 font-semibold text-slate-950 shadow-[0_12px_35px_rgba(6,182,212,0.20)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_45px_rgba(6,182,212,0.28)]"
           >
-            Solicitar Orçamento
-            <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-          </Button>
+            Solicitar orçamento
+            <ArrowRight className="h-5 w-5" />
+          </button>
         </div>
       </div>
     </section>

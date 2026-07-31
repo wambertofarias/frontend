@@ -1,5 +1,7 @@
 // Mock data para WCOM Digital
 
+import wcomticketImage from '../assets/images/wamberto/wcomticket-compra.png';
+
 export const companyInfo = {
   name: "WCOM Digital",
   tagline: "Vantagens competitivas para a sua Empresa",
@@ -39,10 +41,10 @@ export const services = [
 export const projects = [
   {
     id: 1,
-    title: "Mapa de Merenda Escolar",
-    client: "Cabo Frio",
-    image: "https://wcom.digital/images/img1.jpg",
-    category: "Gestão Pública"
+    title: "GEDUCA",
+    client: "Gestão Educacional Municipal",
+    image: "https://wcom.digital/images/img5.jpg",
+    category: "Educação"
   },
   {
     id: 2,
@@ -53,31 +55,31 @@ export const projects = [
   },
   {
     id: 3,
-    title: "Gestão Educacional Digital",
-    client: "Cabo Frio",
-    image: "https://wcom.digital/images/img5.jpg",
-    category: "Educação"
+    title: "WCOMTicket",
+    client: "Bilhetagem Eletrônica e Mobilidade",
+    image: "https://wcom.digital/images/wcomticket.jpg",
+    category: "Mobilidade"
   },
   {
     id: 4,
-    title: "Ecopasse",
+    title: "EcoPasse",
     client: "Ecobalsas RJ",
     image: "https://wcom.digital/images/ecobalsas.png",
     category: "Mobilidade"
   },
   {
     id: 5,
+    title: "Mapa de Merenda Escolar",
+    client: "Cabo Frio",
+    image: "https://wcom.digital/images/img1.jpg",
+    category: "Gestão Pública"
+  },
+  {
+    id: 6,
     title: "Sistema de Transporte Escolar",
     client: "Cabo Frio",
     image: "https://wcom.digital/images/transporte.jpg",
     category: "Transporte"
-  },
-  {
-    id: 6,
-    title: "Portal Educacional",
-    client: "São Pedro da Aldeia",
-    image: "https://wcom.digital/images/gesemedspa.png",
-    category: "Educação"
   }
 ];
 
@@ -115,9 +117,7 @@ export const ceo = {
   name: "Wamberto de Farias",
   role: "CEO & Fundador",
   bio: "Profissional com mais de 30 anos de experiência em Desenvolvimento de software e condução de projetos focados em Tecnologia da Informação e liderança de equipes. Nos últimos anos se especializou em Gestão Educacional e vem conduzindo projetos inovadores na área governamental.",
-
-    image: "https://wcom.digital/images/wamberto.jpg?w=400"
-
+  image: "https://wcom.digital/images/wamberto.jpg?w=400"
 };
 
 export const quotes = [
