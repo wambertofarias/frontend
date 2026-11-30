@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { projects } from '../data/mock';
 import { Card, CardContent } from './ui/card';
-import { Badge } from './ui/badge';
 import { ExternalLink } from 'lucide-react';
 
 const ProjectsSection = () => {
@@ -60,7 +59,7 @@ const ProjectsSection = () => {
           {filteredProjects.map((project, index) => (
             <Card
               key={project.id}
-              className="group bg-slate-800/30 border-slate-700/50 overflow-hidden hover:border-cyan-500/30 transition-all duration-500"
+              className="relative group bg-slate-800/30 border-slate-700/50 overflow-hidden hover:border-cyan-500/30 transition-all duration-500"
             >
               <div className="relative aspect-[16/10] overflow-hidden">
                 <img
@@ -77,17 +76,20 @@ const ProjectsSection = () => {
                   </div>
                 </div>
                 
-                {/* Badge */}
-                <div className="absolute top-4 left-4">
-                  <Badge className="bg-cyan-500/20 text-cyan-400 border-cyan-500/30 backdrop-blur-sm">
-                    {project.category}
-                  </Badge>
-                </div>
               </div>
               
               <CardContent className="p-5">
                 <h3 className="text-lg font-semibold text-white mb-1 group-hover:text-cyan-400 transition-colors">
-                  {project.title}
+                  {project.url ? (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-cyan-400"
+                    >
+                      {project.title}
+                    </a>
+                  ) : project.title}
                 </h3>
                 <p className="text-sm text-slate-500">{project.client}</p>
               </CardContent>

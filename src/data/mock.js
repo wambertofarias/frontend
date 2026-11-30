@@ -1,6 +1,7 @@
 // Mock data para WCOM Digital
 
-import wcomticketImage from '../assets/images/wamberto/wcomticket-compra.png';
+import wcomticketImage from '../assets/images/wamberto/wcomtickets.jpg';
+import helaiImage from '../assets/images/wamberto/helai.png';
 
 export const companyInfo = {
   name: "WCOM Digital",
@@ -57,8 +58,16 @@ export const projects = [
     id: 3,
     title: "WCOMTicket",
     client: "Bilhetagem Eletrônica e Mobilidade",
-    image: "https://wcom.digital/images/wcomticket.jpg",
+    image: wcomticketImage,
     category: "Mobilidade"
+  },
+  {
+    id: 7,
+    title: "HELAI",
+    client: "Agendamento com Inteligência Artificial",
+    image: helaiImage,
+    category: "Saúde",
+    url: "https://helai.com.br"
   },
   {
     id: 4,

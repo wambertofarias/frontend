@@ -1,4 +1,5 @@
 import React from 'react';
+import logo from '../assets/wcomLogo.png';
 import { companyInfo } from '../data/mock';
 import { Linkedin, Instagram, Facebook, ArrowUp } from 'lucide-react';
 
@@ -53,13 +54,7 @@ const Footer = () => {
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <a href="#home" onClick={(e) => scrollToSection(e, '#home')} className="flex items-center gap-2 mb-6">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-400 to-teal-500 flex items-center justify-center">
-                <span className="text-slate-900 font-bold text-xl">W</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-xl font-bold text-white tracking-tight">WCOM</span>
-                <span className="text-xs text-cyan-400 -mt-1 tracking-widest">DIGITAL</span>
-              </div>
+              <img src={logo} alt="WCOM Digital" className="h-10 w-auto" />
             </a>
             <p className="text-slate-400 mb-6 max-w-md">
               {companyInfo.description} Geramos vantagens competitivas a partir da utilização
